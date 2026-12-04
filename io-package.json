@@ -154,6 +154,7 @@
     },
     "loglevel": "info",
     "mode": "daemon",
+    "declareUsedResources": true,
     "type": "lighting",
     "compact": true,
     "adminUI": {
