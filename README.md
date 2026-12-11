@@ -223,6 +223,10 @@ Going back to an older version is not supported. Version 1.19.0 and older keep t
     ### **WORK IN PROGRESS**
 -->
 
+### **WORK IN PROGRESS**
+
+- New: The used ports (HTTP and, with HTTPS on, the HTTPS port) are reported to js-controller 8, which warns when a port is used twice.
+
 ### 2.0.0 (2026-11-20)
 
 - New: Two new options decide whether a vanished datapoint you record is deleted and whether its recorded data goes too.

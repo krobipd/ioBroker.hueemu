@@ -38,6 +38,7 @@ import { migrateNativeKeys } from "./lib/native-key-migration";
 import { carriesAddress, chosenAddress, isOwnPeer, ownAddressFor, ownNets } from "./lib/network-address";
 import { buildNativeKeyMigrations } from "./lib/native-key-list";
 import { errText } from "./lib/err-text";
+import { registerUsedResource } from "./lib/used-resources";
 
 /**
  * Hue Emulator Adapter
@@ -418,6 +419,12 @@ class HueEmu extends utils.Adapter {
         // to be stopped then, so release it now instead of leaving it behind.
         await this.hueServer.stop();
         return;
+      }
+      // js-controller 8 lists the ports per host and warns when one is used twice. The SSDP port 1900 is shared
+      // with other discovery adapters (reuseAddr), so it is no exclusive resource and is not reported.
+      void registerUsedResource(this, "tcpPort", { port: emulatorConfig.port, bind: emulatorConfig.bind });
+      if (emulatorConfig.https) {
+        void registerUsedResource(this, "tcpPort", { port: emulatorConfig.https.port, bind: emulatorConfig.bind });
       }
       try {
         await this.startSsdpWithTimeout();
