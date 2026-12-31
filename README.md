@@ -319,7 +319,7 @@ This adapter is free and open source. If you find it useful, consider buying me 
 MIT License
 
 Copyright (c) 2020-2021 Christopher Holomek <holomekc.github@gmail.com>  
-Copyright (c) 2026 krobi <krobi@power-dreams.com>
+Copyright (c) 2026-2027 krobi <krobi@power-dreams.com>
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
